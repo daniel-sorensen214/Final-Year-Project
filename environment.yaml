@@ -1,0 +1,28 @@
+name: FYP-Code
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10 
+  - numpy
+  - scipy
+  - scikit-image
+  - pandas
+  - matplotlib
+  - pytorch
+  - torchvision
+  - torchaudio
+  - pip
+  - pip:
+      - lpips
+      - kornia
+      - timm
+      - pytorch-msssim
+      - tensorboardx
+      - tqdm
+      - clip==0.2.0
+      - opencv-contrib-python
+      - transformers
+      - PyYAML
+      - Pillow
+      - matplotlib

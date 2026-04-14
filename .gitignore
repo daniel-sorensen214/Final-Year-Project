@@ -1,0 +1,11 @@
+UStyle/inputs/1to1/content/depths/left/*
+UStyle/inputs/1to1/content/depths/right/*
+UStyle/inputs/1to1/content/images/left/*
+UStyle/inputs/1to1/content/images/right/*
+UStyle/outputs_1to1/left/*
+UStyle/outputs_1to1/right/*
+.DS_Store
+__pycache__/
+trained_model.pth
+Model-Weights/
+Datasets/

@@ -1,0 +1,55 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# RAFT-Stereo LoRA Fine-tuning Config
+#
+# To train on "original":   set dataset_name: "original"
+#                            or run: python train.py --dataset original
+#
+# To train on "augmented":  set dataset_name: "augmented"
+#                            or run: python train.py --dataset augmented
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Dataset ──────────────────────────────────────────────────────────────────
+dataset_root: "Datasets"          # path to your Datasets/ folder
+dataset_name: "augmented"          # ← swap this: "original" | "augmented"
+
+# Resize images before training. Set to null to keep original resolution.
+# Recommended: keep null if your GPU has enough VRAM, else try [384, 512]
+img_size: [360, 640]                     # [H, W] or null
+
+batch_size: 1                      # safer full-resolution default
+num_workers: 4                     # dataloader workers; 2 on Colab
+seed: 42                           # reproducible fine-tuning runs
+grad_accum_steps: 4                # effective batch size = batch_size * grad_accum_steps
+
+# ── Model ─────────────────────────────────────────────────────────────────────
+# Leave checkpoint null to auto-download the latest RAFT-Stereo eth3d weights.
+# Or point to a local .pth file: "checkpoints/raftstereo-eth3d.pth"
+checkpoint: "checkpoints/raftstereo-middlebury.pth"
+
+# ── LoRA ──────────────────────────────────────────────────────────────────────
+lora_rank: 8                       # rank r. Try 4 / 8 / 16
+lora_alpha: 16.0                   # scaling = alpha / rank. Often set = 2*rank
+
+# Which submodule names to target. Options (any subset):
+#   fnet         → feature encoder
+#   cnet         → context network
+#   update_block → GRU update operator  ← most impactful
+lora_target_modules:
+  - "fnet"
+  - "cnet"
+  - "update_block"
+
+# ── Training ──────────────────────────────────────────────────────────────────
+epochs: 10
+lr: 1.0e-4
+weight_decay: 1.0e-5
+
+raft_iters: 22                     # RAFT inference iterations during training
+loss_gamma: 0.9                    # sequence loss weighting (later preds weighted more)
+
+mixed_precision: true              # set false if you hit numerical issues
+corr_implementation: "alt"         # lower-VRAM correlation implementation
+
+# ── Logging / Output ──────────────────────────────────────────────────────────
+output_dir: "outputs"              # checkpoints and best model saved here
+log_every: 200                     # print loss every N steps

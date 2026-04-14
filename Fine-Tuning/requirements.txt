@@ -1,0 +1,15 @@
+filelock
+fsspec
+Jinja2
+MarkupSafe
+mpmath
+networkx
+numpy
+opt_einsum
+pillow
+PyYAML
+scipy
+sympy
+torch
+torchvision
+typing_extensions
